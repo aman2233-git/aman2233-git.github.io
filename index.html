@@ -3,185 +3,584 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aman Yadav | Career & Technical Portfolio</title>
+  <title>Aman Yadav | Cybersecurity & BCA Portfolio</title>
   <style>
     :root {
-      --primary: #0f3d3e;
-      --accent: #146c6e;
-      --light-bg: #f1f5f4;
-      --border: #d5e0de;
-      --text-main: #1e293b;
-      --text-muted: #475569;
+      --bg-dark: #111815;
+      --bg-card: #18231e;
+      --bg-card-hover: #1f2e27;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --amber: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #263830;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #e2e8f0; color: var(--text-main); line-height: 1.5; padding: 1.5rem 1rem; }
-    .page { max-width: 980px; margin: 0 auto; background: #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-top: 6px solid var(--primary); }
-    
-    /* Header */
-    header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; padding: 2rem 2.5rem 1.5rem; border-bottom: 2px solid var(--primary); }
-    .monogram { display: inline-block; background: var(--primary); color: #fff; font-weight: 700; padding: 0.35rem 0.7rem; font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 0.6rem; }
-    .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; }
-    h1 { font-size: 2.2rem; color: #0f172a; letter-spacing: 0.5px; margin: 0.15rem 0; }
-    .tagline { font-size: 1rem; font-weight: 600; color: var(--accent); }
-    .header-meta { text-align: right; font-size: 0.88rem; color: var(--text-muted); }
-    .header-meta strong { color: #0f172a; }
-    .header-links { margin-top: 0.6rem; }
-    .header-links a { display: inline-block; margin-left: 0.5rem; padding: 0.3rem 0.75rem; background: var(--light-bg); color: var(--primary); text-decoration: none; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border); border-radius: 4px; }
-    .header-links a:hover { background: var(--primary); color: #fff; }
 
-    /* Two-Column Layout */
-    .grid { display: grid; grid-template-columns: 310px 1fr; }
-    .sidebar { background: var(--light-bg); padding: 1.8rem 1.6rem; border-right: 1px solid var(--border); }
-    .main { padding: 1.8rem 2.2rem; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-    /* Sidebar Sections */
-    .side-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; border-bottom: 1.5px solid var(--primary); padding-bottom: 0.3rem; margin: 1.5rem 0 0.9rem; }
-    .side-title:first-child { margin-top: 0; }
-    .target-item { border-left: 3px solid var(--primary); padding-left: 0.7rem; margin-bottom: 0.85rem; }
-    .target-item strong { display: block; font-size: 0.98rem; color: #0f172a; }
-    .target-item span { font-size: 0.82rem; color: var(--text-muted); }
-    .comp-group { margin-bottom: 0.85rem; }
-    .comp-group strong { display: block; font-size: 0.88rem; color: #0f172a; margin-bottom: 0.15rem; }
-    .comp-group p { font-size: 0.82rem; color: var(--text-muted); }
-    .side-list { list-style: none; font-size: 0.84rem; color: var(--text-main); }
-    .side-list li { margin-bottom: 0.45rem; padding-left: 0.9rem; position: relative; }
-    .side-list li::before { content: "•"; color: var(--primary); font-weight: bold; position: absolute; left: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-    /* Main Sections */
-    .sec-header { display: flex; align-items: center; gap: 0.6rem; border-bottom: 1.5px solid var(--border); padding-bottom: 0.4rem; margin: 1.8rem 0 1rem; }
-    .sec-header:first-child { margin-top: 0; }
-    .sec-num { background: var(--primary); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.45rem; }
-    .sec-title { font-size: 0.95rem; font-weight: 700; color: var(--primary); letter-spacing: 0.8px; text-transform: uppercase; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
 
-    .exec-box { background: var(--light-bg); border-left: 4px solid var(--primary); padding: 1rem 1.2rem; font-size: 0.92rem; color: var(--text-main); }
-    .edu-item { margin-bottom: 1.1rem; }
-    .edu-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
-    .edu-top strong { font-size: 0.96rem; color: #0f172a; }
-    .badge { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
-    .edu-sub { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.2rem; }
-    .edu-desc { font-size: 0.86rem; color: var(--text-muted); }
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 24, 21, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
 
-    /* Table */
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.5rem; }
-    th { background: var(--primary); color: #fff; text-align: left; padding: 0.6rem 0.75rem; font-weight: 600; }
-    td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:nth-child(even) td { background: #f8fafc; }
-    td strong { color: #0f172a; }
-    .milestone { font-weight: 700; color: var(--primary); white-space: nowrap; }
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--emerald-light);
+    }
 
-    /* Roadmap Phases */
-    .phase { border-left: 3px solid var(--accent); padding-left: 0.9rem; margin-bottom: 1rem; }
-    .phase-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-    .phase-top strong { font-size: 0.92rem; color: #0f172a; }
-    .phase p { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .logo span {
+      color: var(--amber);
+    }
 
-    /* Footer */
-    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 2.5rem; background: #f8fafc; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
 
-    @media (max-width: 768px) {
-      .grid { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-      .header-meta { text-align: left; }
-      .header-links a { margin: 0.4rem 0.4rem 0 0; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--emerald-light);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      align-items: center;
+      background: linear-gradient(135deg, #16241e 0%, #111815 100%);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--emerald);
+      background-color: #1f2e27;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald-light);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero .subtitle {
+      color: var(--amber);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .meta-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--emerald);
+      color: #091510;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--emerald-light);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-light);
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .section-num {
+      background: var(--emerald);
+      color: #091510;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.35rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      color: var(--emerald-light);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--emerald-light);
+    }
+
+    .stat-card .label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: #14201b;
+      color: var(--emerald-light);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .profile-pic {
+        margin: 0 auto;
+      }
+      .social-links {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">AMAN<span>.SEC</span></div>
+    <div class="nav-links">
+      <a href="#profile">Profile</a>
+      <a href="#academics">Academics</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#activities">Activities</a>
+      <a href="#references">References</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- 01. Home / Profile -->
+    <header id="profile" class="hero">
+      <!-- Save your portrait image as profile.jpg in the same GitHub repository -->
+      <img src="profile.jpg" alt="Aman Yadav Portrait" class="profile-pic" />
       <div>
-        <div class="monogram">AY</div>
-        <div class="kicker">Career & Technical Portfolio</div>
+        <span class="badge">1st Year BCA | Cybersecurity Pathway</span>
         <h1>AMAN YADAV</h1>
-        <div class="tagline">Aspiring Cybersecurity Analyst & Security Engineer</div>
-      </div>
-      <div class="header-meta">
-        <div><strong>Programme:</strong> 1st Year BCA, LPU</div>
-        <div><strong>Reg ID:</strong> 12610573 | <strong>Roll No:</strong> 38</div>
-        <div><strong>Pathway:</strong> BCA &rarr; MCA (Cybersecurity)</div>
-        <div class="header-links">
-          <a href="https://github.com" target="_blank">GitHub</a>
-          <a href="https://linkedin.com" target="_blank">LinkedIn</a>
-          <a href="mailto:aman@example.com">Contact</a>
+        <div class="subtitle">Aspiring Cybersecurity Analyst &amp; Future MCA Candidate</div>
+        <div class="meta-info">
+          School of Computer Applications, Lovely Professional University (LPU)<br />
+          Section: <strong>RD1P2605A</strong> &bull; Roll No: <strong>38 (RD1P2605A38)</strong> &bull; Reg ID: <strong>12610573</strong>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/aman-yadav-bb6802427?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+          <a href="https://github.com/aman2233-git" target="_blank" class="btn btn-outline">GitHub (@aman2233-git)</a>
+          <a href="https://tryhackme.com/p/aman2233?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=2049643fb79e&utm_source=copy&share_date=2026-12-07&sharerId=6b0bdebf74bd985dece3c885" target="_blank" class="btn btn-outline">TryHackMe (@aman2233)</a>
         </div>
       </div>
     </header>
 
-    <div class="grid">
-      <aside class="sidebar">
-        <div class="side-title">Key Targets</div>
-        <div class="target-item">
-          <strong>8.5+ CGPA</strong>
-          <span>Academic benchmark across BCA</span>
+    <!-- Career Statement & Measurable Targets -->
+    <section>
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Home / Career Statement &amp; Targets</h2>
+      </div>
+      <div class="card">
+        <p>
+          <strong>Career Statement:</strong> Dedicated first-year Bachelor of Computer Applications (BCA) student at Lovely Professional University building a strong technical foundation in C programming, Linux environments, networking fundamentals, and practical security labs to solve real-world digital security challenges.
+        </p>
+        <p style="margin-top: 0.65rem;">
+          <strong>Career Aspiration:</strong> Complete BCA with an <strong>8.5+ CGPA</strong>, qualify for a top-tier <strong>MCA (Cybersecurity)</strong> programme via <strong>NIMCET / CUET-PG</strong>, earn global security credentials (<strong>CompTIA Security+ &amp; eJPT</strong>), and secure a <strong>Cybersecurity Analyst / Security Engineer</strong> role at Deloitte, KPMG, or Palo Alto Networks.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="num">8.5+</div>
+          <div class="label">Target BCA CGPA</div>
         </div>
-        <div class="target-item">
-          <strong>50+ Lab Rooms</strong>
-          <span>TryHackMe practical security labs</span>
+        <div class="stat-card">
+          <div class="num">50+</div>
+          <div class="label">TryHackMe Practice Rooms</div>
         </div>
-        <div class="target-item">
-          <strong>5 Mini Projects</strong>
-          <span>Coding & vulnerability assessments</span>
+        <div class="stat-card">
+          <div class="num">5</div>
+          <div class="label">Security &amp; Coding Projects</div>
         </div>
-        <div class="target-item">
-          <strong>Security+ & eJPT</strong>
-          <span>Global certifications + MCA seat</span>
+        <div class="stat-card">
+          <div class="num">2+</div>
+          <div class="label">Global Credentials Target</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Academic Profile -->
+    <section id="academics">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Academic Profile</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Academic Parameter</th>
+              <th>Details &amp; Benchmarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Degree Programme</strong></td>
+              <td>Bachelor of Computer Applications (BCA) — 1st Year, Semester I</td>
+            </tr>
+            <tr>
+              <td><strong>Institution &amp; Section</strong></td>
+              <td>Lovely Professional University (LPU) — Section RD1P2605A | Roll No: 38 | Reg ID: 12610573</td>
+            </tr>
+            <tr>
+              <td><strong>Core Semester I Subjects</strong></td>
+              <td>C Programming, Fundamentals of Information Technology, Mathematics, Communication Skills, Environmental Studies, Program Orientation</td>
+            </tr>
+            <tr>
+              <td><strong>Core Technical Strengths</strong></td>
+              <td>C Programming, Linux CLI, Networking Basics, Wireshark, Foundational Python, Burp Suite Exploration</td>
+            </tr>
+            <tr>
+              <td><strong>Higher Studies Pathway</strong></td>
+              <td>MCA in Cybersecurity via NIMCET &amp; CUET-PG Entrance Examinations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03. Projects & Practical Labs -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Projects &amp; Practical Labs</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Academic Research Project</span>
+          <h3>E-Waste Pollution in Indian Cities</h3>
+          <p><strong>Role:</strong> Co-researcher &amp; Data Analyst (Group 11, Section RD1P2605A)</p>
+          <p style="margin-top: 0.4rem;">Analyzed urban electronic waste accumulation and management strategies alongside teammates Janvi Chauhan and Shivam Yadav.</p>
+          <p style="margin-top: 0.5rem;"><a href="https://github.com/aman2233-git" target="_blank" style="color: var(--emerald-light);">View Repository &rarr;</a></p>
         </div>
 
-        <div class="side-title">Core Competencies</div>
-        <div class="comp-group">
-          <strong>Systems & Networking</strong>
-          <p>Linux CLI server administration, TCP/IP, DNS, HTTP/HTTPS protocols</p>
-        </div>
-        <div class="comp-group">
-          <strong>Security & Testing</strong>
-          <p>Burp Suite web flaw discovery, vulnerability reporting, ethical labs</p>
-        </div>
-        <div class="comp-group">
-          <strong>Programming</strong>
-          <p>C Programming fundamentals, Python scripting for automation</p>
-        </div>
-        <div class="comp-group">
-          <strong>Entrance & Aptitude</strong>
-          <p>Mathematics, Logical Reasoning & CS Aptitude (NIMCET / CUET-PG)</p>
+        <div class="card">
+          <span class="tag">Hands-On Security Labs</span>
+          <h3>TryHackMe Practical Lab Series</h3>
+          <p><strong>Role:</strong> Independent Security Practitioner (Target: 50+ Rooms)</p>
+          <p style="margin-top: 0.4rem;">Building practical command-line skills in Linux administration, network reconnaissance, and web vulnerability fundamentals.</p>
+          <p style="margin-top: 0.5rem;"><a href="https://tryhackme.com/p/aman2233" target="_blank" style="color: var(--emerald-light);">View TryHackMe Profile &rarr;</a></p>
         </div>
 
-        <div class="side-title">Target Employers</div>
-        <ul class="side-list">
-          <li><strong>Deloitte</strong> — Cyber Risk & Advisory</li>
-          <li><strong>KPMG</strong> — Information Security</li>
-          <li><strong>Palo Alto Networks</strong> — Security Engineering</li>
-        </ul>
-
-        <div class="side-title">Community & CTFs</div>
-        <ul class="side-list">
-          <li>LPU Student Cybersecurity Clubs</li>
-          <li>Local OWASP Chapter Meetups</li>
-          <li>Online CTF Competitions</li>
-          <li>NIT & Top MCA Senior Network</li>
-        </ul>
-      </aside>
-
-      <main class="main">
-        <div class="sec-header">
-          <span class="sec-num">01</span>
-          <span class="sec-title">Executive Profile</span>
-        </div>
-        <div class="exec-box">
-          1st-year Bachelor of Computer Application student at Lovely Professional University building a rigorous technical foundation in C programming, Linux environments, computer networking, and mathematics. Committed to qualifying for a premier MCA in Cybersecurity via NIMCET & CUET-PG, earning global security credentials, and delivering enterprise defense as a Cybersecurity Analyst.
+        <div class="card">
+          <span class="tag">Technical Report</span>
+          <h3>Cybersecurity as an Emerging Technology</h3>
+          <p><strong>Role:</strong> Solo Researcher &amp; Author</p>
+          <p style="margin-top: 0.4rem;">Authored a first-year BCA technical report evaluating modern cyber threat landscapes and defensive security architectures.</p>
         </div>
 
-        <div class="sec-header">
-          <span class="sec-num">02</span>
-          <span class="sec-title">Education & Academic Trajectory</span>
+        <div class="card">
+          <span class="tag">Upcoming Builds (Sem II–VI)</span>
+          <h3>5-Mini-Project Engineering Roadmap</h3>
+          <ul>
+            <li>C-based Student Record &amp; Log System</li>
+            <li>Python Network Packet Analyzer</li>
+            <li>Linux Log Monitoring &amp; Alert Script</li>
+            <li>Basic Web Vulnerability Scanner &amp; Audit Portfolio</li>
+          </ul>
         </div>
-        <div class="edu-item">
-          <div class="edu-top">
-            <strong>Bachelor of Computer Application (BCA)</strong>
-            <span class="badge">1st Year (Current)</span>
-          </div>
-          <div class="edu-sub">Lovely Professional University (LPU)</div>
-          <p class="edu-desc">Core coursework in C Programming, Fundamentals of IT, Mathematics, Communication Skills, and Environmental Studies. Maintaining an 8.5+ CGPA target.</p>
+      </div>
+    </section>
+
+    <!-- 04 & 05. Certifications & Internships -->
+    <section id="certifications">
+      <div class="section-header">
+        <span class="section-num">04 &amp; 05</span>
+        <h2>Certifications &amp; Internship Roadmap</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>04. Certifications</h3>
+          <p><strong>Current Status (1st-Year BCA):</strong> No certificates earned yet. Focused on core programming, Linux, and mathematical foundations.</p>
+          <ul>
+            <li><strong>CompTIA Security+:</strong> Target — MCA Year 1</li>
+            <li><strong>eJPT (Junior Penetration Tester):</strong> Target — MCA Year 1</li>
+            <li><strong>TryHackMe Pre-Security Path:</strong> In Progress (BCA Years 1–2)</li>
+          </ul>
         </div>
-        <div class="edu-item">
-          <div class="edu-top">
-            <strong>Master of Computer Applications (MCA — Cybersecurity)</strong>
+
+        <div class="card">
+          <h3>05. Internships &amp; Industry Exposure</h3>
+          <p><strong>Current Status:</strong> Scheduled post-foundational skill completion (BCA Year 2 Summer &amp; MCA Year 2).</p>
+          <ul>
+            <li><strong>Target Roles:</strong> Cybersecurity Intern / SOC Analyst Trainee</li>
+            <li><strong>Planned Responsibilities:</strong> Security log monitoring, vulnerability scanning, incident documentation, and defensive audit reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06, 07 & 08. Competitions, Leadership & Networking -->
+    <section id="activities">
+      <div class="section-header">
+        <span class="section-num">06 – 08</span>
+        <h2>Competitions, Leadership &amp; Networking</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>06. Competitions &amp; Activities</h3>
+          <ul>
+            <li>Preparing for beginner Capture The Flag (CTF) contests and TryHackMe seasonal security challenges.</li>
+            <li>Targeting LPU inter-departmental coding events and cybersecurity hackathons in Semesters II–IV.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>07. Leadership &amp; Campus Engagement</h3>
+          <ul>
+            <li>Coordinated documentation and data analysis for Group 11 (Section RD1P2605A) academic research.</li>
+            <li>Planning active participation in LPU Cybersecurity Clubs and local OWASP chapter meetups.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Professional References -->
+    <section id="references">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <h2>Professional References / Contacts</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Designation</th>
+              <th>Organisation</th>
+              <th>Nature of Association</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sharwan Kumar Rai</strong></td>
+              <td>Assistant Professor / Faculty Mentor</td>
+              <td>Lovely Professional University (LPU)</td>
+              <td>First-Year BCA Academic &amp; Project Mentor</td>
+            </tr>
+            <tr>
+              <td><strong>[CSP Faculty Evaluator]</strong></td>
+              <td>Assistant Professor</td>
+              <td>Lovely Professional University (LPU)</td>
+              <td>Academic &amp; Portfolio Evaluator</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2026 Aman Yadav &bull; BCA Section RD1P2605A &bull; Roll No: 38 &bull; Lovely Professional University
+  </footer>
+
+</body>
+</html>
